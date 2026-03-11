@@ -7,17 +7,23 @@ class ProductCard extends StatelessWidget {
   final String subtitle;
   final String rating;
   final String imageUrl;
+  final double price;
+  final bool isFavorite;
+  final VoidCallback onFavoriteTap;
   final VoidCallback onTap;
 
   const ProductCard({
-    Key? key,
+    super.key,
     required this.id,
     required this.title,
     required this.subtitle,
     required this.rating,
     required this.imageUrl,
+    required this.price,
+    required this.isFavorite,
+    required this.onFavoriteTap,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,41 +45,67 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Smooth Hero Animation for transitions
+            // Image and Favorite Icon
             Expanded(
-              child: Hero(
-                tag: 'product_image_$id',
-                child: Center(
-                  child: Image.network(imageUrl, fit: BoxFit.contain),
-                ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Hero(
+                      tag: 'product_image_$id',
+                      child: Center(
+                        child: Image.network(imageUrl, fit: BoxFit.contain),
+                      ),
+                    ),
+                  ),
+                  // Favorite Icon Button
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: GestureDetector(
+                      onTap: onFavoriteTap,
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 5,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          isFavorite ? Icons.favorite : Icons.favorite_border,
+                          color: AppColors.primary,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              title,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.textDark),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.textDark), maxLines: 1, overflow: TextOverflow.ellipsis),
             const SizedBox(height: 4),
-            Text(
-              subtitle,
-              style: const TextStyle(color: AppColors.textLight, fontSize: 13),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(subtitle, style: const TextStyle(color: AppColors.textLight, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
             const SizedBox(height: 12),
+
+            // Bottom Row: Price and Rating
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                Text('\$${price.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: AppColors.textDark)),
                 Row(
                   children: [
-                    const Icon(Icons.star, color: AppColors.star, size: 18),
+                    const Icon(Icons.star, color: AppColors.star, size: 16),
                     const SizedBox(width: 4),
-                    Text(rating, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(rating, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textDark)),
                   ],
                 ),
-                const Icon(Icons.favorite_border, color: AppColors.textDark, size: 20),
               ],
             ),
           ],

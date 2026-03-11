@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
             left: 0,
             right: 0,
             child: Image.network(
-              'https://image2url.com/r2/default/images/1773072075749-cf02e301-33f9-4eb4-b791-07144df49c39.png', // আপনার আসল বার্গারের ছবি (asset) থাকলে এখানে ব্যবহার করবেন
+              'https://image2url.com/r2/default/images/1773072075749-cf02e301-33f9-4eb4-b791-07144df49c39.png',
               height: 300,
               fit: BoxFit.contain,
             ),
